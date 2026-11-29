@@ -15,4 +15,3 @@ export default function RootNavigator() {
 
 
 
-//Database password: QUyjIbKzkIQwROQp
