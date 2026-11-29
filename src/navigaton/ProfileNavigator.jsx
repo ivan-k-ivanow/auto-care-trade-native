@@ -6,7 +6,7 @@ const Stack = createStackNavigator();
 export default function ProfileNavigator() {
     return (
         <Stack.Navigator>
-            <Stack.Screen name="Profile" component={ProfileScreen} options={{ title: "Profile" }} />
+            <Stack.Screen name="Profile" component={ProfileScreen} options={{ title: "Профил" }} />
         </Stack.Navigator>
     );
 }
