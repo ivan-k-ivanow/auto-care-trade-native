@@ -12,3 +12,7 @@ export default function RootNavigator() {
         </Stack.Navigator>
     );
 }
+
+
+
+//Database password: QUyjIbKzkIQwROQp
