@@ -1,6 +1,8 @@
 import { View, Text, Button, FlatList, ActivityIndicator, StyleSheet } from 'react-native';
+import PartListItem from '../components/PartListItem';
 import { useEffect, useState } from 'react';
 import { partApi } from '../api';
+import { colors, fonts } from '../theme';
 
 export default function CategoryScreen({
     route,
@@ -49,11 +51,14 @@ export default function CategoryScreen({
     return (
         <FlatList
             data={parts}
+            style={styles.list}
+            contentContainerStyle={styles.listContent}
             keyExtractor={(item) => item.id}
             renderItem={({ item }) => (
-                <Button
-                    title={`${item.name} – ${item.price} €`}
+                <PartListItem
+                    part={item}
                     onPress={() => navigation.navigate('Details', { partId: item.id })}
+                    onAdd={() => { }}
                 />
             )}
             refreshing={loading}
@@ -75,5 +80,13 @@ const styles = StyleSheet.create({
         color: '#B3261E',
         fontSize: 16,
         textAlign: 'center',
+    },
+    list: {
+        flex: 1,
+        backgroundColor: colors.background,
+    },
+    listContent: {
+        padding: 20,
+        gap: 10,
     },
 });

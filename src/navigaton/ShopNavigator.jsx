@@ -11,7 +11,7 @@ export default function HomeNavigator() {
 
     return (
         <Stack.Navigator>
-            <Stack.Screen name="Home" component={HomeScreen} options={{ title: "Магазин" }} />
+            <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
             <Stack.Screen
                 name="Category"
                 component={CategoryScreen}
