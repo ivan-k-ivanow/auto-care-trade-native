@@ -1,30 +1,52 @@
-import { View, Text, Button, ScrollView, ActivityIndicator, StyleSheet } from 'react-native';
 import { useEffect, useState } from 'react';
-import { categoryApi } from '../api';
+import { View, Text, ScrollView, FlatList, ActivityIndicator, StyleSheet } from 'react-native';
+import { categoryApi, partApi } from '../api';
 import CategoryCard from '../components/CategoryCard';
+import PromoCard from '../components/PromoCard';
 import { colors, fonts } from '../theme';
 
 export default function HomeScreen({
     navigation
 }) {
     const [categories, setCategories] = useState([]);
+    const [promos, setPromos] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        categoryApi.getAll()
-            .then(setCategories)
+        Promise.all([categoryApi.getAll(), partApi.getPromos()])
+            .then(([categoriesData, promosData]) => {
+                setCategories(categoriesData);
+                setPromos(promosData);
+            })
             .catch((err) => setError(err.message))
             .finally(() => setLoading(false));
     }, []);
 
     return (
         <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-            <Text style={styles.sectionTitle}>Категории</Text>
-
             {loading && <ActivityIndicator color={colors.primary} />}
             {error && <Text style={styles.error}>{error}</Text>}
 
+            {/* 2. Промоции: над категориите */}
+            <Text style={styles.sectionTitle}>Промоции</Text>
+            <FlatList
+                data={promos}
+                keyExtractor={(item) => item.id}
+                renderItem={({ item }) => (
+                    <PromoCard
+                        part={item}
+                        onPress={() => navigation.navigate('Details', { partId: item.id })}
+                    />
+                )}
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.promoList}
+                style={styles.promos}
+            />
+
+            {/* 3. Категории: както преди */}
+            <Text style={styles.sectionTitle}>Категории</Text>
             <View style={styles.grid}>
                 {categories.map((category) => (
                     <CategoryCard
@@ -66,5 +88,14 @@ const styles = StyleSheet.create({
     error: {
         fontFamily: fonts.regular,
         color: colors.error,
+    },
+
+    promos: {
+        marginHorizontal: -20,
+        marginBottom: 24,
+    },
+    promoList: {
+        paddingHorizontal: 20,
+        gap: 12,
     },
 });
