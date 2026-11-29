@@ -3,6 +3,7 @@ import HomeScreen from '../screens/HomeScreen';
 import CategoryScreen from '../screens/CategoryScreen';
 
 
+
 const Stack = createStackNavigator();
 
 
@@ -11,7 +12,11 @@ export default function HomeNavigator() {
     return (
         <Stack.Navigator>
             <Stack.Screen name="Home" component={HomeScreen} options={{ title: "Магазин" }} />
-            <Stack.Screen name="Category" component={CategoryScreen} options={{ title: "Категории" }} />
-        </Stack.Navigator>
+            <Stack.Screen
+                name="Category"
+                component={CategoryScreen}
+                options={({ route }) => ({ title: route.params.categoryTitle })}
+            />
+            </Stack.Navigator>
     );
 }
