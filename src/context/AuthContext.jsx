@@ -14,7 +14,7 @@ export const AuthProvider = ({ children }) => {
     const saveSession = async (session) => {
         setUser(session.user);
         setToken(session.access_token);
-        await SecureStore.setItemAsync(REFRESH_KEY, session.refreshToken);
+        await SecureStore.setItemAsync(REFRESH_KEY, session.refresh_token);
     };
 
     useEffect(() => {
