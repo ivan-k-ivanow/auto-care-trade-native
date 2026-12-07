@@ -30,10 +30,6 @@ export default function HomeScreen({
             .finally(() => setLoading(false));
     }, []);
 
-    authApi.register('test@test.com', 'test123')
-    .then((data) => console.log('OK', data.user?.email))
-    .catch((err) => console.log('ERR', err.response?.data));
-
     return (
         <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
             {isFocused && <StatusBar style="light" />}
