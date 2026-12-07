@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { View, Text, ScrollView, FlatList, ActivityIndicator, StyleSheet } from 'react-native';
-import { categoryApi, partApi } from '../api';
+import { categoryApi, partApi, authApi } from '../api';
 import CategoryCard from '../components/CategoryCard';
 import PromoCard from '../components/PromoCard';
 import { colors, fonts } from '../theme';
-import { Image, Pressable } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useIsFocused } from '@react-navigation/native';
@@ -30,6 +29,10 @@ export default function HomeScreen({
             .catch((err) => setError(err.message))
             .finally(() => setLoading(false));
     }, []);
+
+    authApi.register('test@test.com', 'test123')
+    .then((data) => console.log('OK', data.user?.email))
+    .catch((err) => console.log('ERR', err.response?.data));
 
     return (
         <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
