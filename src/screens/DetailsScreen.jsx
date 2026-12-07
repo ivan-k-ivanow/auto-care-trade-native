@@ -6,8 +6,10 @@ import { partApi } from '../api';
 import PrimaryButton from '../components/PrimaryButton';
 import { colors, fonts } from '../theme';
 import { formatPrice } from '../utils/formatPrice';
+import { useNavigation } from '@react-navigation/native'; 
 
 export default function DetailsScreen({ route }) {
+    const navigation = useNavigation();
     const [part, setPart] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -83,7 +85,10 @@ export default function DetailsScreen({ route }) {
             </ScrollView>
 
             <View style={[styles.footer, { paddingBottom: insets.bottom + 14 }]}>
-                <PrimaryButton title="Поръчай" onPress={() => { }} />
+                <PrimaryButton
+                    title="Поръчай"
+                    onPress={() => navigation.navigate('Checkout', { part })}
+                />
             </View>
         </View>
     );
