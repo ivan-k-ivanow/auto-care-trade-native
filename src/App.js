@@ -4,6 +4,7 @@ import { useFonts } from 'expo-font';
 import { Inter_400Regular, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { RobotoCondensed_800ExtraBold_Italic } from '@expo-google-fonts/roboto-condensed'; 
 import RootNavigator from './navigation/RootNavigator';
+import { AuthProvider } from './context/AuthContext';
 
 export default function App() {
   const [fontsLoaded] = useFonts({
@@ -18,10 +19,12 @@ export default function App() {
   }
   
   return (
-    <NavigationContainer>
-      <RootNavigator />
-      <StatusBar style="auto" />
-    </NavigationContainer>
+    <AuthProvider>
+      <NavigationContainer>
+        <RootNavigator />
+        <StatusBar style="auto" />
+      </NavigationContainer>
+    </AuthProvider>
   );
 }
 
