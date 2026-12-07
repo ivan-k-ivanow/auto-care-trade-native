@@ -1,10 +1,12 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
+import { useNavigation } from '@react-navigation/native';
 import { colors, fonts } from '../theme';
 
 export default function ProfileScreen() {
     const { user, logout } = useAuth();
+    const navigation = useNavigation();
 
     return (
         <View style={styles.screen}>
@@ -16,6 +18,15 @@ export default function ProfileScreen() {
             </View>
 
             <View style={styles.menu}>
+                <Pressable
+                    onPress={() => navigation.navigate('Orders')}
+                    style={({ pressed }) => [styles.row, styles.rowBorder, pressed && styles.pressed]}
+                >
+                    <Ionicons name="cube-outline" size={22} color={colors.ink} />
+                    <Text style={styles.rowText}>Моите поръчки</Text>
+                    <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+                </Pressable>
+
                 <Pressable
                     onPress={logout}
                     style={({ pressed }) => [styles.row, pressed && styles.pressed]}
@@ -72,5 +83,15 @@ const styles = StyleSheet.create({
         fontFamily: fonts.bold,
         fontSize: 15,
         color: colors.error,
+    },
+    rowBorder: {
+        borderBottomWidth: 1,
+        borderBottomColor: colors.border,
+    },
+    rowText: {
+        flex: 1,
+        fontFamily: fonts.semibold,
+        fontSize: 15,
+        color: colors.ink,
     },
 });

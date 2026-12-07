@@ -21,7 +21,7 @@ export default function CheckoutScreen({ route, navigation }) {
         );
 
         Alert.alert('Поръчката е приета', 'Ще се свържем с теб за потвърждение.');
-        navigation.navigate('MainTabs', { screen: 'ProfileTab' });
+        navigation.navigate('MainTabs', { screen: 'ProfileTab', params: { screen: 'Orders' } });
     };
 
     return (
