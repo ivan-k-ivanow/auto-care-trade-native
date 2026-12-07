@@ -48,6 +48,7 @@ export default function OrderForm({ initialValues = {}, submitTitle, onSubmit })
                 to_office: toOffice,
             });
         } catch (err) {
+            console.log('ORDER ERROR', err.response?.data ?? err.message);
             setErrors(['Нещо се обърка. Опитай пак.']);
         } finally {
             setLoading(false);
