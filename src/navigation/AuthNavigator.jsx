@@ -1,9 +1,9 @@
-import { createNativeStackNavigator } from '@react-navigation/stack';
+import { createStackNavigator  } from '@react-navigation/stack';
 import LoginScreen from '../screens/LoginScreen';
 import RegisterScreen from '../screens/RegisterScreen';
 import { headerOptions } from './headerOptions';
 
-const Stack = createNativeStackNavigator();
+const Stack = createStackNavigator ();
 
 export default function AuthNavigator() {
   return (
