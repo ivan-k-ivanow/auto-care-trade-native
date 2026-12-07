@@ -13,7 +13,7 @@ export const AuthProvider = ({ children }) => {
 
     const saveSession = async (session) => {
         setUser(session.user);
-        setToken(session.accessToken);
+        setToken(session.access_token);
         await SecureStore.setItemAsync(REFRESH_KEY, session.refreshToken);
     };
 
@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }) => {
         SecureStore.getItemAsync(REFRESH_KEY)
             .then((refreshToken) => {
                 if (refreshToken) {
-                    return authApi.refresh(refreshToken);
+                    return authApi.refresh(refreshToken).then(saveSession);
                 }
             })
             .catch(() => SecureStore.deleteItemAsync(REFRESH_KEY))
