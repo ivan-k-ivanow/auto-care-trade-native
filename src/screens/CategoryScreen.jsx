@@ -2,7 +2,7 @@ import { View, Text, Button, FlatList, ActivityIndicator, StyleSheet } from 'rea
 import PartListItem from '../components/PartListItem';
 import { useEffect, useState } from 'react';
 import { partApi } from '../api';
-import { colors, fonts } from '../theme';
+import { colors } from '../theme';
 
 export default function CategoryScreen({
     route,

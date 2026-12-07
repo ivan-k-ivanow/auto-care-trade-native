@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, fonts } from '../theme';
 import { formatPrice } from '../utils/formatPrice';
 
-export default function PartListItem({ part, onPress, onAdd }) {
+export default function PartListItem({ part, onPress }) {
     return (
         <View style={styles.card}>
             <Pressable
