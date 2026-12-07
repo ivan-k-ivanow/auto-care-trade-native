@@ -22,7 +22,13 @@
     },
     "plugins": [
       "expo-font",
-      "expo-secure-store"
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Приложението използва камерата за снимка на профила.",
+          "photosPermission": "Приложението използва галерията за снимка на профила."
+        }
+      ]
     ]
   }
 }
