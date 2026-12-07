@@ -16,15 +16,15 @@ export const register = async (email, password) => {
 };
 
 export const login = async (email, password) => {
-    const response = await authApi.post('/token', {
+    const response = await authApi.post('/token?grant_type=password', {
         email,
-        password
+        password,
     });
     return response.data;
 };
 
 export const refresh = async (refreshToken) => {
-    const response = await authApi.post('/token', {
+    const response = await authApi.post('/token?grant_type=refresh_token', {
         refresh_token: refreshToken,
     });
     return response.data;
