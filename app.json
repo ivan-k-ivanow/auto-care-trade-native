@@ -15,7 +15,11 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.ivan.autocaretrade"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -29,6 +33,11 @@
           "photosPermission": "Приложението използва галерията за снимка на профила."
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "0bb31147-979b-4497-90a3-b6bd2eeee1f4"
+      }
+    }
   }
 }
