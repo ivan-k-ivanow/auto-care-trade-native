@@ -58,7 +58,6 @@ export default function CategoryScreen({
                 <PartListItem
                     part={item}
                     onPress={() => navigation.navigate('Details', { partId: item.id })}
-                    onAdd={() => { }}
                 />
             )}
             refreshing={loading}

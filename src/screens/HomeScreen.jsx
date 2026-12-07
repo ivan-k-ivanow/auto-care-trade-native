@@ -41,13 +41,6 @@ export default function HomeScreen({
                     style={styles.logo}
                     resizeMode="contain"
                 />
-                <Pressable
-                    onPress={() => navigation.navigate('CartTab')}
-                    style={styles.cartButton}
-                    accessibilityLabel="Количка"
-                >
-                    <Ionicons name="cart-outline" size={26} color={colors.surface} />
-                </Pressable>
             </View>
 
             <View style={styles.body}>

@@ -24,13 +24,7 @@ export default function PartListItem({ part, onPress, onAdd }) {
                 </View>
             </Pressable>
 
-            <Pressable
-                onPress={onAdd}
-                style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}
-                accessibilityLabel="Добави в количката"
-            >
-                <Ionicons name="add" size={22} color={colors.ink} />
-            </Pressable>
+            <Ionicons name="chevron-forward" size={20} color={colors.muted} />
         </View>
     );
 }

@@ -83,7 +83,7 @@ export default function DetailsScreen({ route }) {
             </ScrollView>
 
             <View style={[styles.footer, { paddingBottom: insets.bottom + 14 }]}>
-                <PrimaryButton title="Добави в количката" onPress={() => { }} />
+                <PrimaryButton title="Поръчай" onPress={() => { }} />
             </View>
         </View>
     );
