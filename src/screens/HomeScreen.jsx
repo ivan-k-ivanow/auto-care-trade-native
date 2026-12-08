@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View, Text, ScrollView, FlatList, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, FlatList, ActivityIndicator, StyleSheet, RefreshControl } from 'react-native';
 import { categoryApi, partApi, authApi } from '../api';
 import CategoryCard from '../components/CategoryCard';
 import PromoCard from '../components/PromoCard';
@@ -30,8 +30,33 @@ export default function HomeScreen({
             .finally(() => setLoading(false));
     }, []);
 
+    const loadData = () => {
+        setLoading(true);
+        Promise.all([categoryApi.getAll(), partApi.getPromos()])
+            .then(([categoriesData, promosData]) => {
+                setCategories(categoriesData);
+                setPromos(promosData);
+                setError(null);
+            })
+            .catch((err) => setError(err.message))
+            .finally(() => setLoading(false));
+    };
+
+    useEffect(() => {
+        loadData();
+    }, []);
+
     return (
-        <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+        <ScrollView style={styles.screen}
+            contentContainerStyle={styles.content}
+            refreshControl={
+                <RefreshControl
+                    refreshing={loading}
+                    onRefresh={loadData}
+                    tintColor={colors.primary}
+                    colors={[colors.primary]}
+                />
+            }>
             {isFocused && <StatusBar style="light" />}
 
             <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
