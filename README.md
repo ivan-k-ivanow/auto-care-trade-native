@@ -4,7 +4,7 @@ A mobile shop for car parts, built with React Native and Expo for the SoftUni Re
 
 ## 📦 Download APK
 
-**[Download the Android APK](PASTE_THE_EXPO_BUILD_LINK_HERE)**
+ [Download the Android APK](https://expo.dev/accounts/ivankivanow/projects/auto-care-trade-native/builds/e35641ec-e41d-46bd-a3ca-9a4cc09bc8ed)
 
 > **Installing:** the APK is not from Google Play, so Android may show a Play Protect warning. Choose **"Install anyway"** (or **More details → Install anyway**). If installation is blocked, turn off Play Protect temporarily in the Play Store app → Profile → Play Protect → Settings.
 
